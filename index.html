@@ -7,12 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'Noto Sans TC', 'sans-serif'] },
+          fontFamily: { sans: ['"Zen Maru Gothic"', '"Nunito"', 'sans-serif'] },
           colors: {
             ink: '#1E1B2E',
             cream: '#FFFDF2',
@@ -41,51 +41,69 @@
   <div id="app-stage" class="stage-16-9 flex flex-col justify-between">
     <!-- 畫面一：開始封面 -->
     <section id="view-cover" class="toy-card bg-white overflow-hidden flex-1 flex flex-col">
-      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-col gap-2 shrink-0">
-        <!-- 第一層：頭像卡片 + AMY老書教你來讀冊 + 星星魔法闖關樂園 -->
-        <div class="flex flex-wrap items-center gap-3">
-          <button id="btn-open-avatar" type="button" title="點擊換裝設置個人頭像" class="group flex items-center gap-2.5 bg-white text-ink border-[3px] border-ink rounded-2xl px-3 py-1.5 shadow hover:scale-105 transition-transform cursor-pointer shrink-0">
-            <div id="cover-avatar-thumb" class="w-11 h-11 flex items-center justify-center"></div>
-            <div class="text-left leading-tight">
-              <div id="cover-player-name" class="text-sm sm:text-base font-black text-ink">小花繪本娃娃</div>
-              <div class="text-xs sm:text-sm font-extrabold text-popBlue">⭐ <span id="cover-star-count">10</span> ・🏆 <span id="cover-trophy-count">0</span> ・換裝</div>
+      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-col gap-3 shrink-0">
+        <!-- 第一層：頭像卡片 + 品牌標題 + 右側系統開關 -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-open-avatar" type="button" title="點擊換裝設置個人頭像" class="group flex items-center gap-2.5 bg-white text-ink border-[3px] border-ink rounded-2xl px-3 py-1.5 shadow hover:scale-105 transition-transform cursor-pointer shrink-0">
+              <div id="cover-avatar-thumb" class="w-11 h-11 flex items-center justify-center"></div>
+              <div class="text-left leading-tight">
+                <div id="cover-player-name" class="text-sm sm:text-base font-black text-ink">小花繪本娃娃</div>
+                <div class="text-xs sm:text-sm font-extrabold text-popBlue">⭐ <span id="cover-star-count">10</span> ・🏆 <span id="cover-trophy-count">0</span> ・換裝</div>
+              </div>
+            </button>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5">
+              <span class="toy-pill bg-popYellow text-ink px-3 py-0.5 text-xs sm:text-sm font-black self-start shrink-0">AMY老書教你來讀冊</span>
+              <h1 id="cover-game-title" class="text-xl sm:text-3xl font-black tracking-tight shrink-0">🌈 星星魔法闖關樂園</h1>
             </div>
-          </button>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="toy-pill bg-popYellow text-ink px-3.5 py-1 text-xs sm:text-sm font-black shrink-0">AMY老書教你來讀冊</span>
-            <h1 id="cover-game-title" class="text-2xl sm:text-3xl font-black tracking-tight shrink-0">🌈 星星魔法闖關樂園</h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-cover-bgm" type="button" class="toy-pill bg-popYellow text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-white cursor-pointer text-center">🎵 音樂關</button>
+            <button id="btn-cover-sound" type="button" class="toy-pill bg-popMint text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-white cursor-pointer text-center">🔊 音效開</button>
+            <button id="btn-cover-projector" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🖥️ 大字投影：關</button>
           </div>
         </div>
-        <!-- 第二層：四顆功能按鈕並排 + 右側【篩選測驗練習】按鈕 -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-open-wrongbook" type="button" class="toy-pill bg-popPink text-white px-4 py-1.5 text-sm sm:text-base hover:bg-popOrange cursor-pointer text-center">
-            📕 魔法錯題本 (<span id="cover-wrongbook-count">0</span>)
+
+        <!-- 第二層：課堂管理與常用工具列（6 顆等寬整齊排列） -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 w-full">
+          <button id="btn-open-wrongbook" type="button" class="toy-pill bg-popPink text-white px-3 py-2 text-xs sm:text-sm hover:bg-popOrange cursor-pointer text-center">
+            📕 錯題本 (<span id="cover-wrongbook-count">0</span>)
           </button>
-          <button id="btn-open-achievements" type="button" class="relative toy-pill bg-popYellow text-ink px-4 py-1.5 text-sm sm:text-base hover:bg-popMint cursor-pointer text-center">
-            🏅 成就與簽到
+          <button id="btn-open-achievements" type="button" class="relative toy-pill bg-popYellow text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popMint cursor-pointer text-center">
+            🏅 成就簽到
             <span id="badge-daily-dot" class="hidden absolute -top-1.5 -right-1 w-3.5 h-3.5 rounded-full bg-popPink border-2 border-ink animate-ping"></span>
           </button>
-          <button id="btn-open-leaderboard" type="button" class="toy-pill bg-popMint text-ink px-4 py-1.5 text-sm sm:text-base hover:bg-popYellow cursor-pointer text-center">🏆 小組積分榜</button>
-          <button id="btn-cover-wheel" type="button" class="toy-pill bg-popOrange text-white px-4 py-1.5 text-sm sm:text-base hover:bg-popYellow hover:text-ink cursor-pointer text-center">🎡 幸運抽籤</button>
-          <button id="btn-cover-projector" type="button" class="toy-pill bg-white text-ink px-4 py-1.5 text-sm sm:text-base hover:bg-popYellow cursor-pointer text-center">🖥️ 大字投影：關</button>
-          <button id="btn-open-practice-sets" type="button" class="toy-pill bg-popOrange text-white px-4 py-1.5 text-sm sm:text-base hover:bg-popYellow hover:text-ink cursor-pointer text-center flex-1 sm:flex-initial">📋 篩選測驗練習 (1)</button>
-        </div>
-
-        <!-- 第三層：三顆大膠囊按鈕等寬鋪滿整列 -->
-        <div class="grid grid-cols-3 gap-2 w-full">
-          <button id="btn-open-editor" type="button" class="toy-pill bg-popYellow text-ink px-3.5 py-1.5 text-sm sm:text-base hover:bg-white cursor-pointer text-center w-full">
+          <button id="btn-open-leaderboard" type="button" class="toy-pill bg-popMint text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🏆 小組積分榜</button>
+          <button id="btn-cover-wheel" type="button" class="toy-pill bg-popOrange text-white px-3 py-2 text-xs sm:text-sm hover:bg-popYellow hover:text-ink cursor-pointer text-center">🎡 幸運抽籤</button>
+          <button id="btn-open-practice-sets" type="button" class="toy-pill bg-white text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">📋 篩選測驗 (1)</button>
+          <button id="btn-open-editor" type="button" class="toy-pill bg-white text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">
             ✏️ 題庫管理 (<span id="cover-bank-total">0</span>)
           </button>
-          <button id="btn-cover-bgm" type="button" class="toy-pill bg-popYellow text-ink px-3.5 py-1.5 text-sm sm:text-base cursor-pointer text-center w-full">🎵 音樂關</button>
-          <button id="btn-cover-sound" type="button" class="toy-pill bg-popMint text-ink px-3.5 py-1.5 text-sm sm:text-base cursor-pointer text-center w-full">🔊 音效開</button>
         </div>
-        <!-- 第四層：四大互動小遊戲與生字筆順練習快捷入口 -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 w-full">
-          <button id="btn-launch-memory" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🃏 配對遊戲</button>
-          <button id="btn-launch-monopoly" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🎲 太空大富翁</button>
-          <button id="btn-launch-2p" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⚡ 2P 搶答賽</button>
-          <button id="btn-launch-rush" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⏱️ 60秒閃電賽</button>
-          <a href="https://gsyan888.github.io/html5_fun/html5_stroke_parts/html5_stroke_parts.html" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 toy-pill bg-popYellow text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popMint cursor-pointer text-center flex items-center justify-center">✍️ 生字筆順練習</a>
+
+        <!-- 第三層：兩大分類區塊（左：互動小遊戲 ／ 右：外部學習基地） -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 w-full">
+          <!-- 左側：4 款互動小遊戲 -->
+          <div class="lg:col-span-7 rounded-2xl bg-white/15 border-2 border-white/40 p-2 flex flex-col gap-1.5">
+            <span class="text-xs font-black text-popYellow px-1">🎮 課堂互動遊戲</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="btn-launch-memory" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🃏 配對遊戲</button>
+              <button id="btn-launch-monopoly" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🎲 太空大富翁</button>
+              <button id="btn-launch-2p" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⚡ 2P 搶答賽</button>
+              <button id="btn-launch-rush" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⏱️ 60秒閃電賽</button>
+            </div>
+          </div>
+
+          <!-- 右側：3 個外部學習練習基地 -->
+          <div class="lg:col-span-5 rounded-2xl bg-white/15 border-2 border-white/40 p-2 flex flex-col gap-1.5">
+            <span class="text-xs font-black text-popMint px-1">🌐 學習練習基地（新分頁開啟）</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a href="https://gsyan888.github.io/html5_fun/html5_stroke_parts/html5_stroke_parts.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popYellow text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popMint cursor-pointer text-center flex items-center justify-center">✍️ 生字筆順</a>
+              <a href="https://gsyan888.blogspot.com/2024/08/html5-fun-english800.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popMint text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center flex items-center justify-center">🔤 英文800</a>
+              <a href="https://gsyan888.github.io/html5_fun/html5_spelling/html5_spelling.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popPink text-white px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popOrange cursor-pointer text-center flex items-center justify-center">🏆 單字高手</a>
+            </div>
+          </div>
         </div>
       </div>
 
