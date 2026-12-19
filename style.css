@@ -1,987 +1,216 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌈 星星魔法闖關樂園｜AMY老書教你來讀冊</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Zen Maru Gothic"', '"Nunito"', 'sans-serif'] },
-          colors: {
-            ink: '#1E1B2E',
-            cream: '#FFFDF2',
-            popYellow: '#FFE600',
-            popBlue: '#2563EB',
-            popPink: '#FF4D8D',
-            popOrange: '#FF7A00',
-            popMint: '#10E89A'
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body class="min-h-screen flex items-center justify-center p-1.5 sm:p-3">
-  <div id="confetti-layer" aria-hidden="true"></div>
-  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-md">
-    <div class="toy-card bg-popYellow px-5 py-3.5 flex items-center gap-3 shadow-xl">
-      <span id="toast-icon" class="text-2xl shrink-0">✨</span>
-      <p id="toast-msg" class="text-base sm:text-lg font-black text-ink"></p>
-    </div>
-  </div>
-
-  <!-- ==================== 16:9 橫式簡報主舞台 ==================== -->
-  <div id="app-stage" class="stage-16-9 flex flex-col justify-between">
-    <!-- 畫面一：開始封面 -->
-    <section id="view-cover" class="toy-card bg-white overflow-hidden flex-1 flex flex-col">
-      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-col gap-3 shrink-0">
-        <!-- 第一層：頭像卡片 + 品牌標題 + 右側系統開關 -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="btn-open-avatar" type="button" title="點擊換裝設置個人頭像" class="group flex items-center gap-2.5 bg-white text-ink border-[3px] border-ink rounded-2xl px-3 py-1.5 shadow hover:scale-105 transition-transform cursor-pointer shrink-0">
-              <div id="cover-avatar-thumb" class="w-11 h-11 flex items-center justify-center"></div>
-              <div class="text-left leading-tight">
-                <div id="cover-player-name" class="text-sm sm:text-base font-black text-ink">小花繪本娃娃</div>
-                <div class="text-xs sm:text-sm font-extrabold text-popBlue">⭐ <span id="cover-star-count">10</span> ・🏆 <span id="cover-trophy-count">0</span> ・換裝</div>
-              </div>
-            </button>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5">
-              <span class="toy-pill bg-popYellow text-ink px-3 py-0.5 text-xs sm:text-sm font-black self-start shrink-0">AMY老書教你來讀冊</span>
-              <h1 id="cover-game-title" class="text-xl sm:text-3xl font-black tracking-tight shrink-0">🌈 星星魔法闖關樂園</h1>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-cover-bgm" type="button" class="toy-pill bg-popYellow text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-white cursor-pointer text-center">🎵 音樂關</button>
-            <button id="btn-cover-sound" type="button" class="toy-pill bg-popMint text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-white cursor-pointer text-center">🔊 音效開</button>
-            <button id="btn-cover-projector" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🖥️ 大字投影：關</button>
-          </div>
-        </div>
-
-        <!-- 第二層：課堂管理與常用工具列（6 顆等寬整齊排列） -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 w-full">
-          <button id="btn-open-wrongbook" type="button" class="toy-pill bg-popPink text-white px-3 py-2 text-xs sm:text-sm hover:bg-popOrange cursor-pointer text-center">
-            📕 錯題本 (<span id="cover-wrongbook-count">0</span>)
-          </button>
-          <button id="btn-open-achievements" type="button" class="relative toy-pill bg-popYellow text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popMint cursor-pointer text-center">
-            🏅 成就簽到
-            <span id="badge-daily-dot" class="hidden absolute -top-1.5 -right-1 w-3.5 h-3.5 rounded-full bg-popPink border-2 border-ink animate-ping"></span>
-          </button>
-          <button id="btn-open-leaderboard" type="button" class="toy-pill bg-popMint text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🏆 小組積分榜</button>
-          <button id="btn-cover-wheel" type="button" class="toy-pill bg-popOrange text-white px-3 py-2 text-xs sm:text-sm hover:bg-popYellow hover:text-ink cursor-pointer text-center">🎡 幸運抽籤</button>
-          <button id="btn-open-practice-sets" type="button" class="toy-pill bg-white text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">📋 篩選測驗 (1)</button>
-          <button id="btn-open-editor" type="button" class="toy-pill bg-white text-ink px-3 py-2 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">
-            ✏️ 題庫管理 (<span id="cover-bank-total">0</span>)
-          </button>
-        </div>
-
-        <!-- 第三層：兩大分類區塊（左：互動小遊戲 ／ 右：外部學習基地） -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 w-full">
-          <!-- 左側：4 款互動小遊戲 -->
-          <div class="lg:col-span-7 rounded-2xl bg-white/15 border-2 border-white/40 p-2 flex flex-col gap-1.5">
-            <span class="text-xs font-black text-popYellow px-1">🎮 課堂互動遊戲</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button id="btn-launch-memory" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🃏 配對遊戲</button>
-              <button id="btn-launch-monopoly" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">🎲 太空大富翁</button>
-              <button id="btn-launch-2p" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⚡ 2P 搶答賽</button>
-              <button id="btn-launch-rush" type="button" class="toy-pill bg-white text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center">⏱️ 60秒閃電賽</button>
-            </div>
-          </div>
-
-          <!-- 右側：3 個外部學習練習基地 -->
-          <div class="lg:col-span-5 rounded-2xl bg-white/15 border-2 border-white/40 p-2 flex flex-col gap-1.5">
-            <span class="text-xs font-black text-popMint px-1">🌐 學習練習基地（新分頁開啟）</span>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <a href="https://gsyan888.github.io/html5_fun/html5_stroke_parts/html5_stroke_parts.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popYellow text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popMint cursor-pointer text-center flex items-center justify-center">✍️ 生字筆順</a>
-              <a href="https://gsyan888.blogspot.com/2024/08/html5-fun-english800.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popMint text-ink px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popYellow cursor-pointer text-center flex items-center justify-center">🔤 英文800</a>
-              <a href="https://gsyan888.github.io/html5_fun/html5_spelling/html5_spelling.html" target="_blank" rel="noopener noreferrer" class="toy-pill bg-popPink text-white px-2.5 py-1.5 text-xs sm:text-sm hover:bg-popOrange cursor-pointer text-center flex items-center justify-center">🏆 單字高手</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 封面主要設定與開始闖關區 -->
-      <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4 bg-[#FFFDF2] overflow-y-auto">
-        <!-- 第一排：年級、科目、難度、題數 四大選單 -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-black text-ink">🎒 選擇年級</span>
-            <select id="select-grade" class="toy-select px-3 py-2.5 text-base sm:text-lg">
-              <option value="1">一年級</option>
-              <option value="2">二年級</option>
-              <option value="3">三年級</option>
-              <option value="4">四年級</option>
-              <option value="5">五年級</option>
-              <option value="6">六年級</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-black text-ink">📚 選擇科目</span>
-            <select id="select-subject" class="toy-select px-3 py-2.5 text-base sm:text-lg">
-              <option value="chinese">國語</option>
-              <option value="math">數學</option>
-              <option value="english">英文</option>
-              <option value="science">自然</option>
-              <option value="social">社會</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-black text-ink">🎯 選擇難度</span>
-            <select id="select-difficulty" class="toy-select px-3 py-2.5 text-base sm:text-lg">
-              <option value="easy">簡單</option>
-              <option value="medium">中等</option>
-              <option value="hard">挑戰</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-black text-ink">🔢 挑戰題數</span>
-            <select id="select-count" class="toy-select px-3 py-2.5 text-base sm:text-lg">
-              <option value="5">5 題</option>
-              <option value="10">10 題</option>
-              <option value="15">15 題</option>
-            </select>
-          </label>
-        </div>
-
-        <!-- 第二排：注音輔助與自動語音讀題 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="btn-cover-zhuyin" type="button" class="toy-pill bg-popYellow text-ink px-3 py-2.5 text-sm sm:text-base cursor-pointer text-center w-full">
-            ㄅㄆㄇ 注音輔助：開啟
-          </button>
-          <button id="btn-cover-tts" type="button" class="toy-pill bg-popMint text-ink px-3 py-2.5 text-sm sm:text-base cursor-pointer text-center w-full">
-            🗣️ 自動語音讀題：開啟
-          </button>
-        </div>
-
-        <!-- 第三排：四個課堂玩法開關 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="rounded-2xl bg-white border-[3px] border-ink p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-ink">⚔️ 分組 PK</div>
-              <div id="cover-pk-desc" class="text-xs font-bold text-ink/70">單人挑戰模式</div>
-            </div>
-            <button id="btn-toggle-pk" type="button" class="toy-btn bg-slate-200 text-ink px-4 py-2 text-base sm:text-lg cursor-pointer shrink-0">關閉中</button>
-          </div>
-          <div class="rounded-2xl bg-white border-[3px] border-ink p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-ink">⏱️ 限時搶答</div>
-              <div id="cover-timer-desc" class="text-xs font-bold text-ink/70">悠閒模式（不限時）</div>
-            </div>
-            <button id="btn-toggle-timer" type="button" class="toy-btn bg-slate-200 text-ink px-4 py-2 text-base sm:text-lg cursor-pointer shrink-0">關閉中</button>
-          </div>
-          <div class="rounded-2xl bg-white border-[3px] border-ink p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-ink">❤️ 愛心闖關</div>
-              <div id="cover-lives-desc" class="text-xs font-bold text-ink/70">無限愛心（輕鬆練習）</div>
-            </div>
-            <button id="btn-toggle-lives" type="button" class="toy-btn bg-slate-200 text-ink px-4 py-2 text-base sm:text-lg cursor-pointer shrink-0">關閉中</button>
-          </div>
-          <div class="rounded-2xl bg-white border-[3px] border-ink p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-ink">🔀 選項洗牌</div>
-              <div id="cover-shuffle-desc" class="text-xs font-bold text-ink/70">每次重排選項順序</div>
-            </div>
-            <button id="btn-toggle-shuffle" type="button" class="toy-btn bg-popMint text-ink px-4 py-2 text-base sm:text-lg cursor-pointer shrink-0">開啟中</button>
-          </div>
-        </div>
-
-        <!-- 第四排：超大「開始闖關」按鈕 -->
-        <button id="btn-start-game" type="button" class="toy-btn w-full bg-popBlue hover:bg-blue-700 text-white py-5 px-6 flex items-center justify-center gap-3 cursor-pointer">
-          <span class="text-3xl sm:text-4xl">🚀</span>
-          <div id="btn-start-label" class="flex flex-col items-start leading-tight">
-            <span class="text-xl sm:text-2xl font-black tracking-wide">一年級</span>
-            <span class="text-lg sm:text-xl font-extrabold text-popYellow mt-0.5">國語，5題</span>
-          </div>
-          <span class="ml-2 toy-pill bg-popYellow text-ink px-4 py-1 text-base sm:text-lg font-black">開始闖關 →</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 畫面二：遊戲進行中 -->
-    <section id="view-play" class="hidden flex-1 flex-col justify-between gap-2.5">
-      <header class="toy-card bg-popBlue text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-          <div id="play-avatar-thumb" class="w-10 h-10 rounded-full bg-white border-2 border-ink flex items-center justify-center shrink-0"></div>
-          <span id="play-progress-pill" class="toy-pill bg-popYellow text-ink px-3.5 py-1.5">第 1 / 5 題</span>
-          <span id="play-scope-pill" class="toy-pill bg-popPink text-white px-3.5 py-1.5">一年級・國語・簡單</span>
-          <span id="play-exam-mode-pill" class="hidden toy-pill bg-popOrange text-white px-3.5 py-1.5">📝 模擬考模式</span>
-          <span id="play-lives-pill" class="hidden toy-pill bg-white text-ink px-3.5 py-1.5">❤️❤️❤️</span>
-          <span id="play-timer-pill" class="hidden toy-pill bg-white text-ink px-3.5 py-1.5">⏱️ 15s</span>
-        </div>
-
-        <div id="play-pk-scoreboard" class="hidden flex items-center gap-2 text-sm sm:text-base">
-          <span id="pk-blue-badge" class="toy-pill bg-sky-400 text-ink px-3.5 py-1.5">🔵 藍隊：0</span>
-          <span id="pk-red-badge" class="toy-pill bg-rose-400 text-white px-3.5 py-1.5">🔴 紅隊：0</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-          <div id="play-aid-controls" class="flex items-center gap-2">
-            <button id="btn-play-zhuyin" type="button" class="toy-pill bg-popYellow text-ink px-3 py-1.5 cursor-pointer">ㄅㄆㄇ</button>
-            <button id="btn-play-read-now" type="button" class="toy-pill bg-popMint text-ink px-3 py-1.5 cursor-pointer">🗣️ 朗讀</button>
-          </div>
-          <button id="btn-open-wheel" type="button" class="toy-pill bg-popYellow text-ink px-3 py-1.5 hover:bg-white cursor-pointer" title="課堂幸運抽籤轉盤">🎡 抽籤</button>
-          <span id="play-combo-pill" class="hidden toy-pill bg-popOrange text-white px-3 py-1.5 font-black">🔥 2 連擊</span>
-          <span id="play-score-pill" class="toy-pill bg-popMint text-ink px-3.5 py-1.5 font-black">⭐ 0 分</span>
-          <button id="btn-play-projector" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 cursor-pointer" title="大字投影">🖥️</button>
-          <button id="btn-quit-to-cover" type="button" class="toy-pill bg-white text-ink px-3 py-1.5 hover:bg-popYellow cursor-pointer">🏠</button>
-        </div>
-      </header>
-
-      <!-- 主題目與選項作答區（支援 3 選 1 或 4 選 1） -->
-      <main class="toy-card bg-white p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
-        <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-3.5 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="play-question-meta" class="text-base sm:text-lg font-extrabold text-popBlue">題號 #1</span>
-              <span id="play-special-type-badge" class="hidden toy-pill bg-popPink text-white px-3 py-0.5 text-xs sm:text-sm">🎧 聽力辨識題</span>
-              <span id="play-double-badge" class="hidden toy-pill bg-popOrange text-white px-3 py-0.5 text-xs sm:text-sm">✨ 本題雙倍分！</span>
-              <span class="hidden sm:inline-block text-sm font-extrabold text-ink/60">⌨️ 按 A~D 作答・Enter 下一題</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-item-5050" type="button" class="toy-pill bg-white hover:bg-popYellow text-ink px-3 py-1 text-xs sm:text-sm cursor-pointer">
-                ✂️ 刪去錯項 (1)
-              </button>
-              <button id="btn-item-hint" type="button" class="toy-pill bg-white hover:bg-popMint text-ink px-3 py-1 text-xs sm:text-sm cursor-pointer">
-                💡 魔法提示 (1)
-              </button>
-              <span id="play-turn-indicator" class="hidden toy-pill bg-popYellow text-ink px-4 py-1 text-sm sm:text-base font-black">🔵 輪到藍隊作答</span>
-            </div>
-          </div>
-
-          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex-1 w-full">
-              <!-- 📖 閱讀測驗專屬短文卡片（自動解析文章與題目分區） -->
-              <div id="play-reading-passage-box" class="hidden mb-3 rounded-2xl bg-[#FFFDF2] border-[3px] border-ink p-3.5 sm:p-4 shadow-sm space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 pb-1.5">
-                  <span id="play-reading-title" class="toy-pill bg-popYellow text-ink px-3 py-0.5 text-xs sm:text-sm font-black">📖 閱讀短文</span>
-                  <div class="flex items-center gap-1.5">
-                    <button id="btn-read-passage-only" type="button" class="toy-pill bg-popMint hover:bg-popYellow text-ink px-3 py-1 text-xs sm:text-sm cursor-pointer">📖 只念文章</button>
-                    <button id="btn-read-stem-only" type="button" class="toy-pill bg-[#E0F2FE] hover:bg-popYellow text-ink px-3 py-1 text-xs sm:text-sm cursor-pointer">❓ 只念問題與選項</button>
-                  </div>
-                </div>
-                <div id="play-reading-body" class="q-title-text text-lg sm:text-2xl font-bold text-ink leading-relaxed tracking-wide whitespace-pre-line"></div>
-              </div>
-
-              <!-- 🎧 英文聽力題專屬語音播放面板 -->
-              <div id="play-audio-only-box" class="hidden rounded-2xl bg-white border-[3px] border-ink p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <button id="btn-play-audio-prompt" type="button" class="animate-audio-pulse toy-btn bg-popBlue hover:bg-blue-700 text-white px-5 py-3 text-lg sm:text-xl flex items-center gap-2 cursor-pointer shrink-0">
-                    <span>🔊</span><span>點擊聽題目（再聽一次）</span>
-                  </button>
-                  <div class="text-left">
-                    <div class="text-base sm:text-lg font-black text-ink">🎧 英文聽力挑戰！</div>
-                    <div id="play-audio-hint-sub" class="text-xs sm:text-sm font-bold text-ink/75">仔細聆聽發音，選出最符合句意的正確選項！</div>
-                  </div>
-                </div>
-              </div>
-
-              <h2 id="play-question-text" class="q-title-text text-xl sm:text-3xl font-black text-ink leading-relaxed whitespace-pre-line">載入題目中...</h2>
-            </div>
-
-            <!-- 🎨 數學動態 SVG 圖解插圖卡 -->
-            <div id="play-visual-box" class="hidden shrink-0 rounded-2xl bg-white border-[3px] border-ink p-2.5 sm:p-3 flex flex-col items-center justify-center shadow-sm">
-              <div id="play-visual-svg" class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center"></div>
-              <span id="play-visual-caption" class="mt-1 px-2.5 py-0.5 rounded-full bg-popYellow border border-ink text-xs font-black text-ink">🎨 數學圖解</span>
-            </div>
-          </div>
-
-          <div id="play-hint-box" class="hidden mt-2.5 rounded-xl bg-white border-2 border-popBlue px-3.5 py-2 text-base sm:text-lg font-extrabold text-popBlue"></div>
-        </div>
-
-        <div id="play-options-grid" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch"></div>
-
-        <div id="play-feedback-panel" class="hidden rounded-2xl border-[3px] border-ink p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <span id="play-feedback-icon" class="text-3xl sm:text-4xl shrink-0">🎉</span>
-            <div>
-              <div id="play-feedback-title" class="text-lg sm:text-xl font-black text-ink">答對了！</div>
-              <p id="play-feedback-explain" class="text-base sm:text-lg font-bold text-ink/85 leading-relaxed mt-0.5"></p>
-            </div>
-          </div>
-          <button id="btn-next-question" type="button" class="toy-btn bg-popBlue text-white px-6 py-3.5 text-lg sm:text-xl shrink-0 cursor-pointer">
-            <span id="btn-next-label">下一題 →</span>
-          </button>
-        </div>
-      </main>
-    </section>
-
-    <!-- 畫面三：榮耀結算 -->
-    <section id="view-summary" class="hidden toy-card bg-white overflow-hidden flex-1 flex-col">
-      <div class="bg-popYellow border-b-[3.5px] border-ink px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-3">
-          <span id="summary-badge-icon" class="text-5xl sm:text-6xl">👑</span>
-          <div>
-            <span class="toy-pill bg-popPink text-white px-3.5 py-0.5 text-sm font-black">闖關完成・榮譽結算</span>
-            <h2 id="summary-rank-title" class="text-2xl sm:text-4xl font-black text-ink mt-1">課堂知識王</h2>
-          </div>
-        </div>
-        <div id="summary-pk-winner-banner" class="hidden toy-pill bg-popBlue text-white px-5 py-2 text-base sm:text-lg">🏆 藍隊獲勝！</div>
-      </div>
-
-      <div class="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-3 overflow-y-auto">
-        <div class="grid grid-cols-3 gap-3 text-center shrink-0">
-          <div class="rounded-2xl bg-[#E0F2FE] border-[3px] border-ink p-3">
-            <div class="text-sm sm:text-base font-extrabold text-popBlue">總得分</div>
-            <div id="summary-total-score" class="text-2xl sm:text-4xl font-black text-ink mt-0.5">100 分</div>
-          </div>
-          <div class="rounded-2xl bg-[#DCFCE7] border-[3px] border-ink p-3">
-            <div class="text-sm sm:text-base font-extrabold text-emerald-700">答對率</div>
-            <div id="summary-accuracy" class="text-2xl sm:text-4xl font-black text-ink mt-0.5">100%</div>
-          </div>
-          <div class="rounded-2xl bg-[#FFEDD5] border-[3px] border-ink p-3">
-            <div class="text-sm sm:text-base font-extrabold text-popOrange">最高連擊</div>
-            <div id="summary-max-combo" class="text-2xl sm:text-4xl font-black text-ink mt-0.5">5 連擊</div>
-          </div>
-        </div>
-
-        <div id="summary-review-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 shrink-0">
-          <button id="btn-download-cert" type="button" class="toy-btn bg-popYellow text-ink py-3 px-4 text-sm sm:text-base cursor-pointer">
-            📜 下載榮譽獎狀
-          </button>
-          <button id="btn-retry-wrong" type="button" class="hidden toy-btn bg-popPink text-white py-3 px-4 text-sm sm:text-base cursor-pointer">
-            🔁 錯題再練 (<span id="summary-wrong-count">0</span>)
-          </button>
-          <button id="btn-play-again" type="button" class="toy-btn bg-popMint text-ink py-3 px-4 text-sm sm:text-base cursor-pointer">
-            🔄 同條件再挑戰
-          </button>
-          <button id="btn-back-cover" type="button" class="toy-btn bg-white text-ink py-3 px-4 text-sm sm:text-base cursor-pointer">
-            🏠 回到封面選單
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 畫面四：🃏 配對遊戲 ==================== -->
-    <section id="view-memory" class="hidden toy-card bg-white overflow-hidden flex-1 flex-col">
-      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl sm:text-3xl">🃏</span>
-          <div>
-            <h2 class="text-lg sm:text-2xl font-black">配對遊戲</h2>
-            <p id="memory-scope-desc" class="text-xs sm:text-sm font-bold text-popYellow">翻開兩張卡片，把「生字／詞語」與「注音／解釋」配對在一起！</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span class="toy-pill bg-popYellow text-ink px-3 py-1">配對：<span id="memory-matched-count">0</span> / 6</span>
-          <span class="toy-pill bg-popMint text-ink px-3 py-1">步數：<span id="memory-moves-count">0</span></span>
-          <button id="btn-memory-restart" type="button" class="toy-pill bg-popOrange text-white px-3.5 py-1 cursor-pointer">🔄 重新洗牌</button>
-          <button id="btn-memory-back" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 hover:bg-popYellow cursor-pointer">🏠 返回</button>
-        </div>
-      </div>
-
-      <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-[#FFFDF2] overflow-y-auto">
-        <div id="memory-grid" class="flex-1 grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3.5 items-stretch"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 畫面五：🎲 太空大富翁棋盤對戰小遊戲 ==================== -->
-    <section id="view-monopoly" class="hidden toy-card bg-white overflow-hidden flex-1 flex-col">
-      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl sm:text-3xl">🎲</span>
-          <div>
-            <h2 class="text-lg sm:text-2xl font-black">太空大富翁・星球知識爭霸戰</h2>
-            <p class="text-xs sm:text-sm font-bold text-popYellow">與太空機器人輪流擲骰子！答對題目插旗佔領星球收過路費！</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span class="toy-pill bg-popMint text-ink px-3 py-1">🚩 玩家基地：<span id="mono-player-bases">0</span></span>
-          <span class="toy-pill bg-popPink text-white px-3 py-1">🤖 機器人基地：<span id="mono-bot-bases">0</span>（⭐<span id="mono-bot-stars">15</span>）</span>
-          <button id="btn-mono-reset" type="button" class="toy-pill bg-popYellow text-ink px-3 py-1 cursor-pointer">🔄 重開一局</button>
-          <button id="btn-mono-back" type="button" class="toy-pill bg-white text-ink px-3 py-1 hover:bg-popYellow cursor-pointer">🏠 返回</button>
-        </div>
-      </div>
-
-      <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 bg-[#FFFDF2] overflow-y-auto">
-        <div id="mono-board-grid" class="flex-1 grid grid-cols-5 gap-1.5 sm:gap-2.5 max-w-5xl w-full mx-auto items-stretch"></div>
-        <div class="rounded-2xl bg-white border-[3px] border-ink px-4 py-2.5 flex items-center gap-2.5 shrink-0">
-          <span class="text-xl sm:text-2xl shrink-0">📡</span>
-          <p id="mono-event-log" class="text-xs sm:text-sm font-black text-ink">
-            歡迎來到太空大富翁！點擊棋盤中央的「🎲 擲骰子前進」出發佔領學科星球吧！
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 畫面六：⚡ 多人同樂「雙人同螢幕搶答賽（2P 左右半屏）」 ==================== -->
-    <section id="view-2p" class="hidden toy-card bg-white overflow-hidden flex-1 flex-col">
-      <div class="bg-popBlue text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl sm:text-3xl">⚡</span>
-          <div>
-            <h2 class="text-lg sm:text-2xl font-black">雙人同螢幕搶答賽（2P 左右半屏對決）</h2>
-            <p id="tp-scope-desc" class="text-xs sm:text-sm font-bold text-popYellow">藍隊按 A/S/D/F vs 紅隊按 J/K/L/;（支援觸控同時點擊）</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span id="tp-progress-pill" class="toy-pill bg-popYellow text-ink px-3 py-1">第 1 / 5 題</span>
-          <button id="btn-tp-restart" type="button" class="toy-pill bg-popMint text-ink px-3 py-1 cursor-pointer">🔄 重賽</button>
-          <button id="btn-tp-back" type="button" class="toy-pill bg-white text-ink px-3 py-1 hover:bg-popYellow cursor-pointer">🏠 返回</button>
-        </div>
-      </div>
-
-      <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3 bg-[#FFFDF2] overflow-y-auto">
-        <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-3 sm:p-4 text-center shrink-0 space-y-2">
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <div id="tp-status-banner" class="inline-block toy-pill bg-popPink text-white px-3.5 py-0.5 text-xs sm:text-sm">
-              🔥 兩隊準備搶答！先答對得 +25 分！
-            </div>
-            <span id="tp-timer-badge" class="toy-pill bg-white text-ink px-3 py-0.5 text-xs sm:text-sm">⏱️ 10s</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-ink/15 border border-ink overflow-hidden max-w-xl mx-auto">
-            <div id="tp-timer-bar" class="h-full bg-popOrange transition-all duration-200" style="width: 100%"></div>
-          </div>
-          <h3 id="tp-question-text" class="text-xl sm:text-3xl font-black text-ink leading-relaxed">題目載入中...</h3>
-        </div>
-
-        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
-          <div id="tp-left-panel" class="rounded-2xl bg-[#E0F2FE] border-[3.5px] border-ink p-3 sm:p-4 flex flex-col justify-between gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="toy-pill bg-popBlue text-white px-3.5 py-1 text-sm sm:text-base">🔵 左側・藍隊搶答區</span>
-                <span class="hidden sm:inline text-xs font-black text-popBlue">鍵盤：A / S / D / F</span>
-              </div>
-              <span id="tp-blue-pill" class="toy-pill bg-popBlue text-white px-3 py-0.5 text-xs sm:text-sm font-black">🔵 <span id="tp-blue-score">0</span>分</span>
-            </div>
-            <div id="tp-blue-options" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch"></div>
-          </div>
-
-          <div id="tp-right-panel" class="rounded-2xl bg-[#FCE7F3] border-[3.5px] border-ink p-3 sm:p-4 flex flex-col justify-between gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="toy-pill bg-popPink text-white px-3.5 py-1 text-sm sm:text-base">🔴 右側・紅隊搶答區</span>
-                <span class="hidden sm:inline text-xs font-black text-popPink">鍵盤：J / K / L / ;</span>
-              </div>
-              <span id="tp-red-pill" class="toy-pill bg-popPink text-white px-3 py-0.5 text-xs sm:text-sm font-black">🔴 <span id="tp-red-score">0</span>分</span>
-            </div>
-            <div id="tp-red-options" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch"></div>
-          </div>
-        </div>
-
-        <div id="tp-feedback-bar" class="hidden rounded-2xl bg-popMint border-[3px] border-ink px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <div id="tp-feedback-text" class="text-sm sm:text-base font-black text-ink"></div>
-          <button id="btn-tp-next" type="button" class="toy-btn bg-popBlue text-white px-5 py-2 text-sm sm:text-base cursor-pointer">
-            下一題搶答 →
-          </button>
-        </div>
-
-        <div id="tp-podium-overlay" class="hidden rounded-2xl bg-white border-[3.5px] border-ink p-5 sm:p-7 text-center space-y-4 shadow-lg">
-          <div id="tp-podium-crown" class="text-5xl sm:text-6xl">🏆</div>
-          <div class="inline-block toy-pill bg-popYellow text-ink px-4 py-1 text-xs sm:text-sm">2P 雙人搶答賽・榮譽頒獎台</div>
-          <h3 id="tp-podium-winner" class="text-2xl sm:text-4xl font-black text-ink">🔵 藍隊榮獲總冠軍！</h3>
-          <div class="grid grid-cols-2 gap-3 sm:gap-5 max-w-lg mx-auto">
-            <div id="tp-podium-blue-card" class="rounded-2xl bg-[#E0F2FE] border-[3px] border-ink p-4">
-              <div class="text-base sm:text-lg font-black text-popBlue">🔵 藍隊總分</div>
-              <div id="tp-podium-blue-final" class="text-3xl sm:text-4xl font-black text-ink mt-1">0 分</div>
-            </div>
-            <div id="tp-podium-red-card" class="rounded-2xl bg-[#FCE7F3] border-[3px] border-ink p-4">
-              <div class="text-base sm:text-lg font-black text-popPink">🔴 紅隊總分</div>
-              <div id="tp-podium-red-final" class="text-3xl sm:text-4xl font-black text-ink mt-1">0 分</div>
-            </div>
-          </div>
-          <div class="flex flex-wrap justify-center gap-3 pt-1">
-            <button id="btn-tp-podium-again" type="button" class="toy-btn bg-popMint text-ink px-6 py-3 text-base sm:text-lg cursor-pointer">🔄 再來一場對決</button>
-            <button id="btn-tp-podium-home" type="button" class="toy-btn bg-white text-ink px-6 py-3 text-base sm:text-lg cursor-pointer">🏠 回到封面選單</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 畫面七：⏱️ 60 秒閃電快問快答模式 (Speed Rush) ==================== -->
-    <section id="view-rush" class="hidden toy-card bg-white overflow-hidden flex-1 flex-col">
-      <div class="bg-popOrange text-white px-4 py-3 sm:px-6 border-b-[3.5px] border-ink flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl sm:text-3xl">⏱️</span>
-          <div>
-            <h2 class="text-lg sm:text-2xl font-black">60 秒閃電快問快答（Speed Rush）</h2>
-            <p id="rush-scope-desc" class="text-xs sm:text-sm font-bold text-popYellow">答對 +2 秒且連擊翻倍、答錯 -3 秒！挑戰全班最高分紀錄！</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span id="rush-time-pill" class="toy-pill bg-popYellow text-ink px-3.5 py-1 font-black">⏱️ 60s</span>
-          <span id="rush-combo-pill" class="toy-pill bg-popPink text-white px-3 py-1 font-black">🔥 0 連擊</span>
-          <span id="rush-score-pill" class="toy-pill bg-popMint text-ink px-3.5 py-1 font-black">⭐ 0 分</span>
-          <span class="toy-pill bg-white text-ink px-3 py-1 font-black">👑 最高：<span id="rush-best-score">0</span></span>
-          <button id="btn-rush-restart" type="button" class="toy-pill bg-popBlue text-white px-3 py-1 cursor-pointer">🔄 重來</button>
-          <button id="btn-rush-back" type="button" class="toy-pill bg-white text-ink px-3 py-1 hover:bg-popYellow cursor-pointer">🏠 返回</button>
-        </div>
-      </div>
-
-      <div class="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-[#FFFDF2] overflow-y-auto">
-        <div id="rush-play-area" class="flex-1 flex flex-col justify-between gap-3">
-          <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span id="rush-q-counter" class="text-sm sm:text-base font-black text-popBlue">閃電第 1 題</span>
-              <span id="rush-flash-hint" class="text-xs sm:text-sm font-black text-popOrange">⚡ 連續答對分數加倍！</span>
-            </div>
-            <h3 id="rush-question-text" class="text-xl sm:text-3xl font-black text-ink leading-relaxed">題目載入中...</h3>
-          </div>
-          <div id="rush-options-grid" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch"></div>
-        </div>
-
-        <div id="rush-summary-area" class="hidden flex-1 flex flex-col items-center justify-center text-center p-5 space-y-4">
-          <div class="text-6xl">⚡🏆⚡</div>
-          <div class="toy-pill bg-popYellow text-ink px-4 py-1 text-sm">60 秒閃電挑戰結束！</div>
-          <h3 id="rush-final-title" class="text-2xl sm:text-4xl font-black text-ink">總得分：0 分</h3>
-          <p id="rush-final-desc" class="text-base sm:text-lg font-extrabold text-ink/80">共答對 0 題・最高連擊 0 連擊</p>
-          <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <button id="btn-rush-again" type="button" class="toy-btn bg-popMint text-ink px-6 py-3.5 text-lg cursor-pointer">🔄 再挑戰 60 秒</button>
-            <button id="btn-rush-home" type="button" class="toy-btn bg-white text-ink px-6 py-3.5 text-lg cursor-pointer">🏠 回到封面選單</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 底部 AI 問與答查詢功能列 ==================== -->
-    <section id="ai-helper-bar" class="toy-card bg-white mt-2.5 px-3.5 py-2.5 sm:px-5 sm:py-3 shrink-0">
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <div class="flex items-center gap-2 shrink-0">
-          <span class="toy-pill bg-popYellow text-ink px-3 py-1 text-xs sm:text-sm font-black">🤖 AI 小幫手</span>
-          <span class="hidden md:inline text-xs sm:text-sm font-extrabold text-ink/75">有不懂的題目或生字嗎？隨時問問我！</span>
-        </div>
-        <form id="form-ai-ask" class="flex-1 flex items-center gap-2">
-          <input
-            id="input-ai-question"
-            type="text"
-            placeholder="輸入想查詢的問題（例如：畫蛇添足是什麼意思？或 圓周率、燃燒三要素）"
-            class="flex-1 rounded-xl border-[3px] border-ink bg-[#FFFDF2] px-3.5 py-2 text-sm sm:text-base font-bold text-ink placeholder:text-slate-400 focus:outline-none focus:bg-white"
-          />
-          <button
-            id="btn-ai-ask"
-            type="submit"
-            class="toy-btn bg-popBlue hover:bg-blue-700 text-white px-4 py-2 text-sm sm:text-base shrink-0 cursor-pointer"
-          >
-            ✨ 問問 AI
-          </button>
-        </form>
-      </div>
-
-      <div id="ai-answer-box" class="hidden mt-2.5 rounded-xl bg-[#E0F2FE] border-[2.5px] border-ink p-3 sm:p-3.5">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex items-start gap-2.5 flex-1">
-            <span class="text-2xl shrink-0">🦉</span>
-            <div class="space-y-1 flex-1">
-              <div id="ai-answer-status" class="text-xs sm:text-sm font-black text-popBlue">AMY老書 AI 小幫手解答：</div>
-              <div id="ai-answer-content" class="text-sm sm:text-base font-bold text-ink leading-relaxed whitespace-pre-line"></div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-ai-speak" type="button" title="朗讀 AI 解答" class="toy-pill bg-popMint text-ink px-2.5 py-1 text-xs cursor-pointer">🔊 朗讀</button>
-            <button id="btn-ai-close" type="button" title="收合解答" class="toy-pill bg-white text-ink px-2.5 py-1 text-xs cursor-pointer">✕</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- 課堂幸運抽籤轉盤彈窗 -->
-  <div id="modal-wheel" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-lg overflow-hidden">
-      <div class="bg-popOrange text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-black">🎡 課堂幸運抽籤大轉盤</h3>
-        <button id="btn-close-wheel" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-sm cursor-pointer">✕ 關閉</button>
-      </div>
-      <div class="p-5 sm:p-6 flex flex-col items-center gap-4 text-center bg-[#FFFDF2]">
-        <div class="flex flex-wrap justify-center gap-2">
-          <button id="btn-wheel-mode-student" type="button" class="toy-pill bg-popYellow text-ink px-4 py-1.5 text-sm sm:text-base cursor-pointer">🙋 抽幸運小朋友</button>
-          <button id="btn-wheel-mode-bonus" type="button" class="toy-pill bg-white text-ink px-4 py-1.5 text-sm sm:text-base cursor-pointer">🎁 抽魔法加分卡</button>
-        </div>
-
-        <!-- 班級人數與排除已抽選項（僅在「抽幸運小朋友」模式顯示） -->
-        <div id="wheel-student-options" class="w-full rounded-2xl bg-white border-2 border-ink p-3 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-black">
-          <label class="flex items-center gap-1.5">
-            <span>👥 班級人數：</span>
-            <input id="input-wheel-max" type="number" min="1" max="60" value="30" class="w-16 rounded-lg border-2 border-ink bg-[#FFFDF2] px-2 py-1 text-center font-black" />
-            <span>人</span>
-          </label>
-          <label class="flex items-center gap-1.5 cursor-pointer">
-            <input id="chk-wheel-exclude" type="checkbox" checked class="w-4 h-4 accent-popBlue" />
-            <span>排除已抽過</span>
-          </label>
-          <button id="btn-wheel-reset-picked" type="button" class="toy-pill bg-slate-100 hover:bg-popYellow px-2.5 py-1 text-xs cursor-pointer">
-            🔄 重置名單 (<span id="wheel-picked-count">0</span>)
-          </button>
-        </div>
-
-        <div class="w-full rounded-2xl bg-white border-[3.5px] border-ink p-6 shadow-inner">
-          <div id="wheel-subtitle" class="text-sm font-extrabold text-popBlue mb-1">點擊下方按鈕開始轉動！</div>
-          <div id="wheel-display" class="text-3xl sm:text-5xl font-black text-ink py-3 tracking-wide">🎲 準備抽籤</div>
-        </div>
-
-        <button id="btn-spin-wheel" type="button" class="toy-btn w-full bg-popMint hover:bg-[#34f5ae] text-ink py-3.5 px-6 text-xl sm:text-2xl cursor-pointer">
-          🎰 開始轉動抽籤！
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🏆 班級小組積分榜與輪流切換彈窗 -->
-  <div id="modal-leaderboard" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="bg-popBlue text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-black">🏆 班級小組榮譽積分榜・輪流上場切換</h3>
-        <button id="btn-close-leaderboard" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-sm cursor-pointer">✕ 關閉</button>
-      </div>
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto bg-[#FFFDF2]">
-        <div class="rounded-2xl bg-[#FFF4CC] border-2 border-ink p-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-sm sm:text-base font-black text-ink">🎯 點擊任一小組即可切換為「目前上場隊伍」</div>
-            <div class="text-xs font-bold text-ink/75">答對題目與過關獎盃會自動累積到該小組的榮譽紀錄中！</div>
-          </div>
-          <button id="btn-reset-leaderboard" type="button" class="toy-pill bg-white hover:bg-popPink hover:text-white text-ink px-3 py-1 text-xs cursor-pointer">🔄 重置全班積分</button>
-        </div>
-
-        <div id="leaderboard-list" class="space-y-2.5"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🏅 學習成就徽章館與每日簽到任務彈窗 -->
-  <div id="modal-achievements" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-popOrange text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-black">🏅 學習成就徽章館 &amp; 📅 每日簽到任務</h3>
-        <button id="btn-close-achievements" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-sm cursor-pointer">✕ 關閉</button>
-      </div>
-
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto bg-[#FFFDF2]">
-        <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="toy-pill bg-popPink text-white px-3 py-0.5 text-xs">📅 每日自主學習簽到</span>
-              <span id="daily-streak-badge" class="toy-pill bg-white text-ink px-3 py-0.5 text-xs">🔥 已連續簽到 0 天</span>
-            </div>
-            <h4 id="daily-status-title" class="text-base sm:text-lg font-black text-ink">今天還沒領取每日簽到寶箱喔！</h4>
-            <p id="daily-status-desc" class="text-xs sm:text-sm font-bold text-ink/80">點擊右側按鈕開啟今日幸運寶箱，隨機抽取星星與獎盃獎勵！</p>
-          </div>
-
-          <button id="btn-daily-checkin" type="button" class="toy-btn bg-popMint hover:bg-[#34f5ae] text-ink px-5 py-3.5 text-sm sm:text-base shrink-0 cursor-pointer">
-            🎁 領取今日簽到寶箱
-          </button>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <h4 class="text-base sm:text-lg font-black text-ink">🌟 榮譽成就牆（達成條件自動解鎖發放星星！）</h4>
-          <span id="achievements-progress-badge" class="toy-pill bg-popYellow text-ink px-3 py-0.5 text-xs sm:text-sm">已解鎖 0 / 6</span>
-        </div>
-
-        <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 📕 課堂專屬「我的魔法錯題本」與弱點特訓彈窗 -->
-  <div id="modal-wrongbook" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-popPink text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-black">📕 我的魔法錯題本 &amp; 弱點特訓</h3>
-        <button id="btn-close-wrongbook" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-sm cursor-pointer">✕ 關閉</button>
-      </div>
-
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto bg-[#FFFDF2]">
-        <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="text-base sm:text-lg font-black text-ink">
-              🎓 答對錯題就能讓它「光榮畢業」並獲得星星！
-            </div>
-            <p class="text-xs sm:text-sm font-bold text-ink/80">
-              平時答錯的題目會自動收錄在這裡，點選下方「開始弱點特訓」就能把所有錯題重新挑戰一遍喔！
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <button id="btn-start-wrongbook-drill" type="button" class="toy-btn bg-popMint hover:bg-[#34f5ae] text-ink px-4 py-3 text-sm sm:text-base cursor-pointer">
-              🔥 開始弱點特訓 (<span id="wb-drill-count">0</span>)
-            </button>
-            <button id="btn-clear-wrongbook" type="button" class="toy-pill bg-white hover:bg-slate-100 text-ink px-3 py-2 text-xs cursor-pointer">
-              🧹 清空錯題本
-            </button>
-          </div>
-        </div>
-
-        <div id="wrongbook-list" class="space-y-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 📋 篩選測驗練習・專屬題本中心彈窗 -->
-  <div id="modal-practice-sets" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-popOrange text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-black">📋 篩選測驗練習・專屬題本中心</h3>
-        <button id="btn-close-practice-sets" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-sm cursor-pointer">✕ 關閉</button>
-      </div>
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto bg-[#FFFDF2]">
-        <div class="rounded-2xl bg-[#FFF4CC] border-[3px] border-ink p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-base sm:text-lg font-black text-ink">📚 老師精選篩選測驗題本區</div>
-            <p class="text-xs sm:text-sm font-bold text-ink/80">支援「順序練習」、「隨機練習」與「模擬測驗模式（全部做完統一對答案）」，也可直接匯入新題本 JSON！</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="btn-export-booklets-json" type="button" class="toy-btn bg-popYellow text-ink px-3.5 py-2 text-xs sm:text-sm cursor-pointer">
-              ⬇️ 匯出題本備份
-            </button>
-            <label class="toy-btn bg-popMint text-ink px-3.5 py-2 text-xs sm:text-sm cursor-pointer">
-              ⬆️ 匯入新題本 JSON
-              <input id="input-import-booklet-json" type="file" accept=".json" class="hidden" />
-            </label>
-            <span id="practice-sets-count" class="toy-pill bg-popYellow text-ink px-3.5 py-1 text-xs sm:text-sm">目前題本：1 份</span>
-          </div>
-        </div>
-        <!-- 題本快速分類篩選列（年級／科目標籤） -->
-        <div id="practice-sets-filter-bar" class="flex flex-wrap items-center gap-2"></div>
-        <div id="practice-sets-list" class="grid grid-cols-1 gap-3.5"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 題庫管理彈窗 -->
-  <div id="modal-editor" class="fixed inset-0 z-50 hidden bg-ink/60 flex items-center justify-center p-3 sm:p-5">
-    <div class="toy-card bg-white w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-popPink text-white px-5 py-3.5 border-b-[3.5px] border-ink flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black">✏️ 課堂題庫管理・防呆診斷與全班備份</h3>
-        <button id="btn-close-editor" type="button" class="toy-pill bg-white text-ink px-3 py-1 text-xs cursor-pointer">✕ 關閉</button>
-      </div>
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto">
-        <div class="flex flex-wrap items-center gap-2 border-b-2 border-slate-200 pb-2.5">
-          <button id="tab-ed-custom" type="button" class="toy-pill bg-popYellow text-ink px-3.5 py-1 text-xs sm:text-sm cursor-pointer">➕ 新增與防呆匯入</button>
-          <button id="tab-ed-browse" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-xs sm:text-sm cursor-pointer">📖 瀏覽所有內建題庫</button>
-          <button id="tab-ed-batch" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-xs sm:text-sm cursor-pointer">📋 文字批次匯入</button>
-          <button id="tab-ed-backup" type="button" class="toy-pill bg-white text-ink px-3.5 py-1 text-xs sm:text-sm cursor-pointer">📦 全班完整存檔備份</button>
-        </div>
-
-        <div id="panel-ed-custom" class="space-y-4">
-          <div class="rounded-2xl bg-[#E0F2FE] border-2 border-ink p-3.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-black text-ink">🛡️ 自訂題庫 JSON 備份（內建自動防呆校驗修復器）：</span>
-              <div class="flex flex-wrap gap-2">
-                <button id="btn-export-json" type="button" class="toy-btn bg-popYellow text-ink px-3 py-1.5 text-xs cursor-pointer">⬇️ 匯出題庫 JSON</button>
-                <label class="toy-btn bg-popMint text-ink px-3 py-1.5 text-xs cursor-pointer">
-                  ⬆️ 防呆匯入 JSON
-                  <input id="input-import-json" type="file" accept=".json" class="hidden" />
-                </label>
-              </div>
-            </div>
-            <div id="json-import-report" class="hidden rounded-xl bg-white border-2 border-ink p-2.5 text-xs font-bold text-ink space-y-1"></div>
-          </div>
-
-          <form id="form-add-question" class="space-y-3 rounded-2xl bg-[#FFF4CC] border-2 border-ink p-4">
-            <div class="text-xs sm:text-sm font-black text-ink">➕ 手動新增選擇題（支援 🎨 數學圖解與 🎧 聽力題）</div>
-            <div class="grid grid-cols-3 gap-2">
-              <select id="ed-grade" class="toy-select px-2.5 py-1.5 text-xs">
-                <option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option>
-                <option value="4">四年級</option><option value="5">五年級</option><option value="6">六年級</option>
-              </select>
-              <select id="ed-subject" class="toy-select px-2.5 py-1.5 text-xs">
-                <option value="chinese">國語</option><option value="math">數學</option><option value="english">英文</option>
-                <option value="science">自然</option><option value="social">社會</option>
-              </select>
-              <select id="ed-difficulty" class="toy-select px-2.5 py-1.5 text-xs">
-                <option value="easy">簡單</option><option value="medium">中等</option><option value="hard">挑戰</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <select id="ed-visual-preset" class="toy-select px-2.5 py-1.5 text-xs">
-                <option value="">🎨 不附加數學圖解（純文字題）</option>
-                <option value="clock:3:00">🕒 鐘面圖解：3 點整</option>
-                <option value="clock:8:30">🕒 鐘面圖解：8 點 30 分</option>
-                <option value="clock:10:15">🕒 鐘面圖解：10 點 15 分</option>
-                <option value="fraction:1/4">🥧 分數圓餅圖：1/4</option>
-                <option value="fraction:3/8">🥧 分數圓餅圖：3/8</option>
-                <option value="fraction:3/4">🥧 分數圓餅圖：3/4</option>
-                <option value="shape:triangle:底10・高6">📐 幾何圖解：三角形（底10・高6）</option>
-                <option value="shape:rect:長25・寬12">📐 幾何圖解：長方形（長25・寬12）</option>
-                <option value="shape:circle:直徑10">⭕ 幾何圖解：圓形（直徑10）</option>
-              </select>
-              <label class="rounded-xl border-2 border-ink bg-white px-3 py-1.5 text-xs font-black flex items-center gap-2 cursor-pointer">
-                <input id="ed-audio-only" type="checkbox" class="w-4 h-4 accent-popBlue" />
-                <span>🎧 設為聽力辨識題（作答前隱藏題幹文字）</span>
-              </label>
-            </div>
-
-            <input id="ed-question" type="text" required placeholder="請輸入題目內容..." class="w-full rounded-xl border-2 border-ink px-3 py-2 text-xs sm:text-sm font-bold" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="ed-opt0" type="text" required placeholder="選項 1（正確答案）" class="rounded-xl border-2 border-ink bg-emerald-50 px-3 py-1.5 text-xs font-bold" />
-              <input id="ed-opt1" type="text" required placeholder="選項 2（干擾選項）" class="rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-bold" />
-              <input id="ed-opt2" type="text" required placeholder="選項 3（干擾選項）" class="rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-bold" />
-              <input id="ed-opt3" type="text" required placeholder="選項 4（干擾選項）" class="rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-bold" />
-            </div>
-            <input id="ed-explain" type="text" placeholder="課堂解析說明（選填）" class="w-full rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-bold" />
-            <button type="submit" class="toy-btn bg-popOrange text-white px-4 py-2 text-xs sm:text-sm cursor-pointer">✅ 加入自訂題庫</button>
-          </form>
-          <div id="ed-custom-list" class="space-y-2 text-xs font-bold"></div>
-        </div>
-
-        <div id="panel-ed-browse" class="hidden space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <select id="browse-grade" class="toy-select px-2.5 py-1.5 text-xs">
-              <option value="all">全部年級</option>
-              <option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option>
-              <option value="4">四年級</option><option value="5">五年級</option><option value="6">六年級</option>
-            </select>
-            <select id="browse-subject" class="toy-select px-2.5 py-1.5 text-xs">
-              <option value="all">全部科目</option>
-              <option value="chinese">國語</option><option value="math">數學</option><option value="english">英文</option>
-              <option value="science">自然</option><option value="social">社會</option>
-            </select>
-            <input id="browse-keyword" type="text" placeholder="搜尋題目或解析關鍵字..." class="sm:col-span-2 rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-bold bg-white" />
-          </div>
-          <div id="browse-count-info" class="text-xs font-black text-popBlue">共找到 0 題</div>
-          <div id="browse-questions-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-
-        <div id="panel-ed-batch" class="hidden space-y-3 rounded-2xl bg-[#FFF4CC] border-2 border-ink p-4">
-          <div class="text-xs sm:text-sm font-black text-ink">📋 一行一題快速批次匯入（使用 | 分隔：題目 | 正解 | 錯1 | 錯2 | 錯3 | 解析）</div>
-          <textarea id="batch-import-text" rows="6" placeholder="請在此貼上多行題目（每行一題）..." class="w-full rounded-xl border-2 border-ink bg-white p-3 text-xs sm:text-sm font-bold"></textarea>
-          <button id="btn-run-batch-import" type="button" class="toy-btn bg-popBlue text-white px-5 py-2.5 text-xs sm:text-sm cursor-pointer">
-            🚀 立即批次匯入至目前年級與科目
-          </button>
-        </div>
-
-        <div id="panel-ed-backup" class="hidden space-y-4 rounded-2xl bg-[#DCFCE7] border-2 border-ink p-4">
-          <div class="space-y-1">
-            <h4 class="text-sm sm:text-base font-black text-ink">📦 全班學習紀錄與題庫一鍵打包（跨教室電腦無痛轉移）</h4>
-            <p class="text-xs sm:text-sm font-bold text-ink/80">
-              此備份檔會完整封存自訂題庫、六組小組積分榜、魔法錯題本、成就徽章與個人換裝造型！
-            </p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="btn-export-full-backup" type="button" class="toy-btn bg-popBlue text-white py-3 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer">
-              <span>📦</span><span>匯出全班完整存檔（.json）</span>
-            </button>
-            <label class="toy-btn bg-popYellow text-ink py-3 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer">
-              <span>📂</span><span>還原全班完整存檔（.json）</span>
-              <input id="input-import-full-backup" type="file" accept=".json" class="hidden" />
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 皮克敏風格沉浸式個人頭像與換裝設置彈窗 ==================== -->
-  <div id="modal-avatar" class="fixed inset-0 z-50 hidden bg-ink/70 flex items-center justify-center p-2 sm:p-4">
-    <div class="toy-card bg-white w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden relative">
-      <div class="flex-1 overflow-y-auto pb-20">
-        <div class="pikmin-stage-bg relative px-4 pt-3.5 pb-9 flex flex-col justify-between min-h-[290px] sm:min-h-[330px]">
-          <div class="relative z-20 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <button id="btn-av-boy" type="button" class="pikmin-pill-bar px-3 py-1 text-xs font-black text-ink cursor-pointer">👦 男生</button>
-              <button id="btn-av-girl" type="button" class="pikmin-pill-bar px-3 py-1 text-xs font-black text-ink cursor-pointer">👧 女生</button>
-              <button id="btn-av-random" type="button" class="pikmin-pill-bar px-3 py-1 text-xs font-black text-ink cursor-pointer">🎲 隨機搭</button>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <div class="pikmin-pill-bar px-3.5 py-1 flex items-center gap-1.5 text-xs sm:text-sm font-black text-ink">
-                <span class="w-4 h-4 rounded-full bg-popYellow border border-ink inline-flex items-center justify-center text-[10px]">⭐</span>
-                <span id="av-star-balance">10</span>
-              </div>
-              <button id="btn-close-avatar" type="button" class="pikmin-pill-bar bg-popPink text-white px-3 py-1 text-xs font-black cursor-pointer">✕ 關閉</button>
-            </div>
-          </div>
-
-          <div class="relative z-10 flex flex-col items-center justify-end mt-1">
-            <div class="relative flex items-end justify-center w-full max-w-md h-48 sm:h-56">
-              <svg viewBox="0 0 360 120" class="w-full h-24 absolute bottom-0 left-0 pointer-events-none">
-                <ellipse cx="180" cy="96" rx="135" ry="18" fill="rgba(22, 101, 52, 0.28)" />
-                <circle cx="88" cy="74" r="13" fill="#FFE600" stroke="#1E1B2E" stroke-width="2" />
-                <circle cx="104" cy="80" r="11" fill="#FEF08A" stroke="#1E1B2E" stroke-width="2" />
-                <circle cx="258" cy="74" r="13" fill="#FFE600" stroke="#1E1B2E" stroke-width="2" />
-                <circle cx="274" cy="80" r="11" fill="#FEF08A" stroke="#1E1B2E" stroke-width="2" />
-                <g transform="translate(66, 44)">
-                  <line x1="14" y1="14" x2="14" y2="2" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" />
-                  <circle cx="14" cy="2" r="4.5" fill="#FFFFFF" stroke="#1E1B2E" stroke-width="1.6" />
-                  <ellipse cx="14" cy="24" rx="11" ry="13" fill="#38BDF8" stroke="#1E1B2E" stroke-width="2" />
-                  <circle cx="10.5" cy="22" r="1.8" fill="#1E1B2E" />
-                  <circle cx="17.5" cy="22" r="1.8" fill="#1E1B2E" />
-                  <path d="M11 27 Q14 30 17 27" fill="none" stroke="#1E1B2E" stroke-width="1.8" stroke-linecap="round" />
-                </g>
-                <g transform="translate(264, 46)">
-                  <line x1="14" y1="14" x2="14" y2="2" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" />
-                  <circle cx="14" cy="2" r="4.5" fill="#FF4D8D" stroke="#1E1B2E" stroke-width="1.6" />
-                  <ellipse cx="14" cy="24" rx="11" ry="13" fill="#F472B6" stroke="#1E1B2E" stroke-width="2" />
-                  <circle cx="10.5" cy="22" r="1.8" fill="#1E1B2E" />
-                  <circle cx="17.5" cy="22" r="1.8" fill="#1E1B2E" />
-                  <path d="M11 27 Q14 30 17 27" fill="none" stroke="#1E1B2E" stroke-width="1.8" stroke-linecap="round" />
-                </g>
-              </svg>
-              <div id="av-preview-stage" class="relative z-10 w-36 h-48 sm:w-44 sm:h-56 flex items-center justify-center drop-shadow-[0_10px_12px_rgba(30,27,46,0.25)] transition-transform duration-300 cursor-grab active:cursor-grabbing" title="點擊或左右滑動可轉身檢視正背面"></div>
-
-              <button
-                id="btn-av-flip-view"
-                type="button"
-                title="旋轉檢視背面與正面造型"
-                class="absolute right-0 bottom-3 pikmin-pill-bar px-3 py-1.5 text-xs font-black text-ink flex items-center gap-1 cursor-pointer"
-              >
-                <span id="av-flip-icon">🔄</span>
-                <span id="av-flip-label">轉背面</span>
-              </button>
-            </div>
-            <div class="mt-1 flex items-center gap-2">
-              <div id="av-preview-status" class="toy-pill bg-white/95 text-ink px-3.5 py-0.5 text-xs font-black shadow-sm">
-                ✅ 已儲存正式造型（正面）
-              </div>
-              <button id="btn-av-reset-preview" type="button" class="toy-pill bg-white/95 hover:bg-popYellow text-ink px-2.5 py-0.5 text-xs font-black shadow-sm cursor-pointer">
-                ↩️ 還原
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 下方皮克敏風格換裝抽屜 -->
-        <div class="pikmin-drawer -mt-5 relative z-20 px-4 pt-4 pb-5 space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-1">
-              <label for="input-av-name" class="text-xs sm:text-sm font-black text-ink shrink-0">🏷️ 角色暱稱：</label>
-              <input
-                id="input-av-name"
-                type="text"
-                maxlength="12"
-                placeholder="輸入你的可愛暱稱"
-                class="flex-1 rounded-xl border-[2.5px] border-ink bg-[#FFFDF2] px-3 py-1.5 text-sm font-black text-ink focus:outline-none focus:bg-white"
-              />
-            </div>
-            <span id="av-owned-counter" class="toy-pill bg-[#E0F2FE] text-ink px-3 py-1 text-xs font-black shrink-0 self-start sm:self-auto">0 件已擁有</span>
-          </div>
-
-          <div id="av-category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h4 id="av-category-title" class="text-sm sm:text-base font-black text-ink">🎉 節慶造型</h4>
-              <p id="av-category-desc" class="text-xs font-bold text-slate-500">解鎖特殊節慶與主題套裝！</p>
-            </div>
-          </div>
-
-          <div id="av-items-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
-        </div>
-      </div>
-
-      <!-- 底部固定儲存列 -->
-      <div class="absolute bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t-[3px] border-ink px-4 py-2.5 flex items-center justify-between gap-2.5">
-        <button id="btn-av-bottom-close" type="button" class="toy-btn bg-slate-100 text-ink px-4 py-2 text-xs sm:text-sm cursor-pointer">取消返回</button>
-        <button id="btn-av-save" type="button" class="toy-btn flex-1 bg-popMint hover:bg-[#34f5ae] text-ink py-2.5 px-5 text-sm sm:text-base cursor-pointer">
-          💾 儲存新造型與暱稱
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script src="storage.js"></script>
-  <script src="data.js"></script>
-  <script src="avatar.js"></script>
-  <script src="engine.js"></script>
-  <script src="ui.js"></script>
-  <script src="extras.js"></script>
-  <script src="main.js"></script>
-</body>
-</html>
+/* =====================================================================
+
+【星星魔法闖關樂園】統一風格樣式表（圓潤清晰可愛繪本風）
+
+已清除所有多餘反斜線，全站元件統一圓角、描邊、軟糖陰影與圓體字。
+
+===================================================================== */
+
+:root {
+--bg-canvas: #FFFDF2;
+--bg-dots: #FFE600;
+--ink-dark: #1E1B2E;
+--border-card: 3.5px solid var(--ink-dark);
+--border-ctrl: 3px solid var(--ink-dark);
+--shadow-card: 0 8px 0 var(--ink-dark);
+--shadow-btn: 0 5px 0 var(--ink-dark);
+--shadow-pill: 0 3px 0 var(--ink-dark);
+--radius-card: 2.25rem;
+--radius-btn: 1.5rem;
+--radius-panel: 1.5rem;
+--radius-pill: 9999px;
+}
+
+/* 1. 全站統一圓潤清晰的繁體中文圓體字 */
+*, *::before, *::after {
+font-family: 'Zen Maru Gothic', 'Nunito', 'Noto Sans TC', sans-serif !important;
+box-sizing: border-box;
+}
+
+body {
+color: var(--ink-dark);
+background-color: var(--bg-canvas);
+background-image: radial-gradient(var(--bg-dots) 2.4px, transparent 2.4px);
+background-size: 28px 28px;
+overflow-x: hidden;
+letter-spacing: 0.03em;
+-webkit-font-smoothing: antialiased;
+}
+
+.stage-16-9 {
+width: 100%;
+max-width: 1360px;
+min-height: min(740px, 95vh);
+}
+@media (min-width: 1024px) {
+.stage-16-9 { aspect-ratio: 16 / 9; }
+}
+
+/* 2. 主舞台與彈窗大卡片（統一圓弧與立體陰影） */
+.toy-card {
+border: var(--border-card) !important;
+border-radius: var(--radius-card) !important;
+box-shadow: var(--shadow-card) !important;
+}
+
+/* 3. 所有小膠囊按鈕（統一圓潤膠囊造型＋Q 彈按壓感） */
+.toy-pill {
+border: var(--border-ctrl) !important;
+border-radius: var(--radius-pill) !important;
+box-shadow: var(--shadow-pill) !important;
+font-weight: 900 !important;
+letter-spacing: 0.02em;
+transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+.toy-pill:hover:not(:disabled) {
+transform: translateY(-2px);
+box-shadow: 0 5px 0 var(--ink-dark) !important;
+filter: brightness(1.03);
+}
+.toy-pill:active:not(:disabled) {
+transform: translateY(2px);
+box-shadow: 0 1px 0 var(--ink-dark) !important;
+}
+
+/* 4. 主要大按鈕（統一大圓角與軟糖立體感） */
+.toy-btn {
+border: var(--border-card) !important;
+border-radius: var(--radius-btn) !important;
+box-shadow: var(--shadow-btn) !important;
+font-weight: 900 !important;
+transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+.toy-btn:hover:not(:disabled) {
+transform: translateY(-2px);
+box-shadow: 0 7px 0 var(--ink-dark) !important;
+filter: brightness(1.03);
+}
+.toy-btn:active:not(:disabled) {
+transform: translateY(4px);
+box-shadow: 0 1px 0 var(--ink-dark) !important;
+}
+.toy-btn:disabled {
+cursor: default;
+opacity: 0.65;
+}
+
+/* 5. 下拉選單與輸入框（統一圓潤外框） */
+.toy-select,
+input[type="text"],
+input[type="number"],
+textarea {
+border: var(--border-ctrl) !important;
+border-radius: 1.25rem !important;
+box-shadow: 0 3px 0 var(--ink-dark) !important;
+font-weight: 900;
+background-color: #FFFFFF;
+color: var(--ink-dark);
+}
+.toy-select { cursor: pointer; }
+
+/* 6. 統一內部所有區塊與子卡片的圓弧比例 */
+.rounded-2xl { border-radius: var(--radius-panel) !important; }
+.rounded-xl  { border-radius: 1.2rem !important; }
+.rounded-lg  { border-radius: 0.9rem !important; }
+
+/* 7. 直式注音排版樣式 */
+.zy-word {
+display: inline-flex;
+align-items: center;
+vertical-align: middle;
+margin: 0 0.08em;
+}
+.zy-char {
+font-weight: 900;
+line-height: 1.2;
+}
+.zy-col {
+display: inline-flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+font-size: 0.42em;
+line-height: 1.05;
+margin-left: 0.12em;
+font-weight: 700;
+color: #334155;
+}
+.zy-sym { position: relative; }
+.zy-tone-mark {
+position: absolute;
+right: -0.65em;
+top: 0;
+font-size: 0.9em;
+}
+.zy-neutral-dot {
+font-size: 0.9em;
+line-height: 0.6;
+}
+
+/* 8. 大字投影模式 */
+.projector-mode .q-title-text {
+font-size: 2.6rem !important;
+line-height: 1.5 !important;
+}
+.projector-mode .opt-text-span {
+font-size: 2rem !important;
+}
+
+/* 9. 換裝商店與互動動畫 */
+.pikmin-stage-bg {
+background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 55%, #BBF7D0 55%, #86EFAC 100%);
+border-bottom: 3.5px solid var(--ink-dark);
+}
+.pikmin-pill-bar {
+background: rgba(255, 255, 255, 0.95);
+border: 2.5px solid var(--ink-dark);
+border-radius: 9999px;
+box-shadow: 0 3px 0 var(--ink-dark);
+}
+.pikmin-drawer {
+background: #FFFDF2;
+border-top-left-radius: 2rem;
+border-top-right-radius: 2rem;
+border-top: 3.5px solid var(--ink-dark);
+}
+.pikmin-item-card {
+background: #FFFFFF;
+border: 3px solid var(--ink-dark);
+border-radius: 1.35rem;
+box-shadow: 0 3px 0 var(--ink-dark);
+transition: transform 0.1s ease, background-color 0.1s ease;
+}
+.pikmin-item-card:hover { transform: translateY(-2px); background: #FFF4CC; }
+.pikmin-item-card.is-preview { background: #FEF08A; }
+
+/* 10. 慶祝彩帶與答錯抖動特效 */
+#confetti-layer {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 60;
+overflow: hidden;
+}
+.confetti-piece {
+position: absolute;
+top: -20px;
+animation: confetti-fall 2.4s ease-in forwards;
+}
+@keyframes confetti-fall {
+to {
+transform: translateY(105vh) rotate(720deg);
+opacity: 0;
+}
+}
+@keyframes wrong-shake {
+0%, 100% { transform: translateX(0); }
+20%, 60% { transform: translateX(-6px); }
+40%, 80% { transform: translateX(6px); }
+}
+.animate-wrong-shake { animation: wrong-shake 0.35s ease; }
+
+@keyframes audio-pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.04); }
+}
+.animate-audio-pulse { animation: audio-pulse 1.4s infinite ease-in-out; }
