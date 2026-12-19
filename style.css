@@ -1,8 +1,8 @@
 /* =====================================================================
 
-【星星魔法闖關樂園】統一風格樣式表（圓潤清晰可愛繪本風）
+【星星魔法闖關樂園】統一風格樣式表（圓潤清晰可愛繪本風・完整無誤版）
 
-已清除所有多餘反斜線，全站元件統一圓角、描邊、軟糖陰影與圓體字。
+全站元件統一圓角、描邊、軟糖陰影與繁體中文圓體字。
 
 ===================================================================== */
 
@@ -42,8 +42,11 @@ width: 100%;
 max-width: 1360px;
 min-height: min(740px, 95vh);
 }
+
 @media (min-width: 1024px) {
-.stage-16-9 { aspect-ratio: 16 / 9; }
+.stage-16-9 {
+aspect-ratio: 16 / 9;
+}
 }
 
 /* 2. 主舞台與彈窗大卡片（統一圓弧與立體陰影） */
@@ -62,11 +65,13 @@ font-weight: 900 !important;
 letter-spacing: 0.02em;
 transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
 }
+
 .toy-pill:hover:not(:disabled) {
 transform: translateY(-2px);
 box-shadow: 0 5px 0 var(--ink-dark) !important;
 filter: brightness(1.03);
 }
+
 .toy-pill:active:not(:disabled) {
 transform: translateY(2px);
 box-shadow: 0 1px 0 var(--ink-dark) !important;
@@ -80,15 +85,18 @@ box-shadow: var(--shadow-btn) !important;
 font-weight: 900 !important;
 transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
 }
+
 .toy-btn:hover:not(:disabled) {
 transform: translateY(-2px);
 box-shadow: 0 7px 0 var(--ink-dark) !important;
 filter: brightness(1.03);
 }
+
 .toy-btn:active:not(:disabled) {
 transform: translateY(4px);
 box-shadow: 0 1px 0 var(--ink-dark) !important;
 }
+
 .toy-btn:disabled {
 cursor: default;
 opacity: 0.65;
@@ -106,12 +114,23 @@ font-weight: 900;
 background-color: #FFFFFF;
 color: var(--ink-dark);
 }
-.toy-select { cursor: pointer; }
+
+.toy-select {
+cursor: pointer;
+}
 
 /* 6. 統一內部所有區塊與子卡片的圓弧比例 */
-.rounded-2xl { border-radius: var(--radius-panel) !important; }
-.rounded-xl  { border-radius: 1.2rem !important; }
-.rounded-lg  { border-radius: 0.9rem !important; }
+.rounded-2xl {
+border-radius: var(--radius-panel) !important;
+}
+
+.rounded-xl {
+border-radius: 1.2rem !important;
+}
+
+.rounded-lg {
+border-radius: 0.9rem !important;
+}
 
 /* 7. 直式注音排版樣式 */
 .zy-word {
@@ -120,10 +139,12 @@ align-items: center;
 vertical-align: middle;
 margin: 0 0.08em;
 }
+
 .zy-char {
 font-weight: 900;
 line-height: 1.2;
 }
+
 .zy-col {
 display: inline-flex;
 flex-direction: column;
@@ -135,13 +156,18 @@ margin-left: 0.12em;
 font-weight: 700;
 color: #334155;
 }
-.zy-sym { position: relative; }
+
+.zy-sym {
+position: relative;
+}
+
 .zy-tone-mark {
 position: absolute;
 right: -0.65em;
 top: 0;
 font-size: 0.9em;
 }
+
 .zy-neutral-dot {
 font-size: 0.9em;
 line-height: 0.6;
@@ -152,6 +178,7 @@ line-height: 0.6;
 font-size: 2.6rem !important;
 line-height: 1.5 !important;
 }
+
 .projector-mode .opt-text-span {
 font-size: 2rem !important;
 }
@@ -161,18 +188,21 @@ font-size: 2rem !important;
 background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 55%, #BBF7D0 55%, #86EFAC 100%);
 border-bottom: 3.5px solid var(--ink-dark);
 }
+
 .pikmin-pill-bar {
 background: rgba(255, 255, 255, 0.95);
 border: 2.5px solid var(--ink-dark);
 border-radius: 9999px;
 box-shadow: 0 3px 0 var(--ink-dark);
 }
+
 .pikmin-drawer {
 background: #FFFDF2;
 border-top-left-radius: 2rem;
 border-top-right-radius: 2rem;
 border-top: 3.5px solid var(--ink-dark);
 }
+
 .pikmin-item-card {
 background: #FFFFFF;
 border: 3px solid var(--ink-dark);
@@ -180,8 +210,15 @@ border-radius: 1.35rem;
 box-shadow: 0 3px 0 var(--ink-dark);
 transition: transform 0.1s ease, background-color 0.1s ease;
 }
-.pikmin-item-card:hover { transform: translateY(-2px); background: #FFF4CC; }
-.pikmin-item-card.is-preview { background: #FEF08A; }
+
+.pikmin-item-card:hover {
+transform: translateY(-2px);
+background: #FFF4CC;
+}
+
+.pikmin-item-card.is-preview {
+background: #FEF08A;
+}
 
 /* 10. 慶祝彩帶與答錯抖動特效 */
 #confetti-layer {
@@ -191,26 +228,45 @@ pointer-events: none;
 z-index: 60;
 overflow: hidden;
 }
+
 .confetti-piece {
 position: absolute;
 top: -20px;
 animation: confetti-fall 2.4s ease-in forwards;
 }
+
 @keyframes confetti-fall {
 to {
 transform: translateY(105vh) rotate(720deg);
 opacity: 0;
 }
 }
+
 @keyframes wrong-shake {
-0%, 100% { transform: translateX(0); }
-20%, 60% { transform: translateX(-6px); }
-40%, 80% { transform: translateX(6px); }
+0%, 100% {
+transform: translateX(0);
 }
-.animate-wrong-shake { animation: wrong-shake 0.35s ease; }
+20%, 60% {
+transform: translateX(-6px);
+}
+40%, 80% {
+transform: translateX(6px);
+}
+}
+
+.animate-wrong-shake {
+animation: wrong-shake 0.35s ease;
+}
 
 @keyframes audio-pulse {
-0%, 100% { transform: scale(1); }
-50% { transform: scale(1.04); }
+0%, 100% {
+transform: scale(1);
 }
-.animate-audio-pulse { animation: audio-pulse 1.4s infinite ease-in-out; }
+50% {
+transform: scale(1.04);
+}
+}
+
+.animate-audio-pulse {
+animation: audio-pulse 1.4s infinite ease-in-out;
+}
